@@ -1,0 +1,323 @@
+---
+import { Image } from 'astro:assets';
+import realKitchenMarble from '../assets/images/real-kitchen-marble.jpg';
+import realBathroomWetroom from '../assets/images/real-bathroom-wetroom.jpg';
+import realKitchenShaker from '../assets/images/real-kitchen-shaker.jpg';
+import heroBathroom from '../assets/images/hero-bathroom.jpg';
+import bathroomDetail from '../assets/images/bathroom-detail.jpg';
+import { SITE } from '../data/site';
+
+const completedProjects = [
+  {
+    id: 'real-marble-kitchen',
+    category: 'kitchens',
+    title: 'Bespoke Dark Shaker Kitchen & Marble Island',
+    trades: 'Joinery · Plumbing · Electrical · Plastering',
+    caption:
+      'Completed kitchen installation featuring navy-black Shaker cabinetry, veined marble island and full-height splashback, brass bridge tap and pot-filler, warm under-shelf LED lighting, and herringbone oak flooring.',
+    image: realKitchenMarble,
+    alt: 'Completed bespoke dark Shaker kitchen with veined marble island, brass bridge tap, pot-filler, warm under-shelf LED lighting, and herringbone oak floor',
+  },
+  {
+    id: 'real-marble-bathroom',
+    category: 'bathrooms',
+    title: 'Marble-Effect Walk-In Shower Room & LED Mirror',
+    trades: 'Tiling · Plumbing · Electrical · Plastering',
+    caption:
+      'Completed walk-in shower renovation finished in continuous large-format marble-effect porcelain tiles with slim black trims, frameless glass screen, matte black rainfall shower, traditional column towel radiator, wall-hung wood vanity, and backlit LED mirror.',
+    image: realBathroomWetroom,
+    alt: 'Completed walk-in shower room with large-format marble-effect porcelain wall and floor tiles, frameless glass screen, black rainfall shower, wall-hung wood vanity, and backlit LED mirror',
+  },
+  {
+    id: 'real-shaker-kitchen',
+    category: 'kitchens',
+    title: 'Cream Shaker Kitchen & Solid Oak Peninsula',
+    trades: 'Joinery · Plumbing · Plastering · Electrical',
+    caption:
+      'Completed kitchen renovation pairing cream Shaker cabinets, glazed display units, curved solid oak worktops and floating shelves, Belfast sink, built-in double oven, and engineered oak flooring.',
+    image: realKitchenShaker,
+    alt: 'Completed cream Shaker kitchen with curved solid oak peninsula, floating oak shelves, Belfast ceramic sink, glass splashback, and integrated double oven',
+  },
+] as const;
+
+const styleShowcase = [
+  {
+    id: 'classic-bathroom',
+    category: 'bathrooms',
+    title: 'Freestanding Bath & Double Vanity',
+    trades: 'Plumbing · Joinery · Tiling',
+    caption:
+      'Complete bathroom remodel pairing custom cabinetry, honed stone porcelain tiles, and wall-mounted brushed copper brassware.',
+    image: heroBathroom,
+    alt: 'Luxury bathroom renovation with deep green double vanity, limestone tiles, and freestanding bath',
+  },
+  {
+    id: 'ensuite-detail',
+    category: 'details',
+    title: 'Fluted Vanity & Backlit Mirror',
+    trades: 'Joinery · Electrical · Plumbing',
+    caption:
+      'Precision second-fix detailing combining fluted timber joinery, concealed wall plumbing, backlit LED mirror, and heated towel rail.',
+    image: bathroomDetail,
+    alt: 'En-suite fluted oak and green vanity with countertop basin, copper tap, and backlit round mirror',
+  },
+] as const;
+
+const filters = [
+  { id: 'all', label: 'All Work' },
+  { id: 'kitchens', label: 'Kitchens' },
+  { id: 'bathrooms', label: 'Bathrooms' },
+  { id: 'details', label: 'Finish & Details' },
+] as const;
+---
+
+<section id="showcase" class="bg-alabaster py-20 sm:py-24 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+      <div class="max-w-2xl">
+        <div class="flex items-center gap-3">
+          <span class="h-[2px] w-10 bg-copper" aria-hidden="true"></span>
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-copper-dark">
+            Completed Projects &amp; Craftsmanship
+          </p>
+        </div>
+        <h2 class="mt-4 font-serif text-3xl font-semibold tracking-tight text-forest sm:text-4xl">
+          Built for Everyday Living. Finished to Last.
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-ink-muted">
+          Explore our completed installations alongside the bathroom and finish styles we deliver
+          across {SITE.locationShort}. Click any image to inspect the details full-screen.
+        </p>
+      </div>
+
+      <!-- Filter buttons -->
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter showcase by category">
+        {
+          filters.map((filter, idx) => (
+            <button
+              type="button"
+              data-gallery-filter={filter.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class={`gallery-filter-btn cursor-pointer rounded-sm border px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
+                idx === 0
+                  ? 'border-forest bg-forest text-white'
+                  : 'border-ink/15 bg-white text-ink-muted hover:border-copper hover:text-forest'
+              }`}
+            >
+              {filter.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Completed Projects: Horizontal Left-to-Right Scrollable Carousel -->
+    <div id="completed-projects-group" class="mt-12">
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <h3 class="font-serif text-2xl font-semibold text-forest">Completed Projects</h3>
+          <span
+            id="completed-carousel-hint"
+            class="hidden text-xs font-medium uppercase tracking-[0.16em] text-copper-dark sm:inline-block"
+          >
+            &middot; Scroll horizontally for more
+          </span>
+        </div>
+
+        <div id="completed-carousel-controls" class="flex items-center gap-2">
+          <button
+            type="button"
+            id="completed-scroll-prev"
+            aria-label="Scroll to previous completed project"
+            class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-sm border border-ink/20 bg-white text-forest transition-colors hover:border-copper hover:bg-forest hover:text-white disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-ink/20 disabled:hover:bg-white disabled:hover:text-forest"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="completed-scroll-next"
+            aria-label="Scroll to next completed project"
+            class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-sm border border-ink/20 bg-white text-forest transition-colors hover:border-copper hover:bg-forest hover:text-white disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-ink/20 disabled:hover:bg-white disabled:hover:text-forest"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="completed-carousel-track"
+        tabindex="0"
+        aria-label="Completed projects horizontal carousel"
+        class="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2"
+      >
+        {
+          completedProjects.map((item) => (
+            <article
+              data-gallery-card
+              data-gallery-group="completed"
+              data-category={item.category}
+              class="group relative flex w-[88%] shrink-0 snap-start flex-col overflow-hidden border border-ink/10 bg-white shadow-xs transition-all hover:shadow-lg sm:w-[70%] lg:w-[calc(50%-0.75rem)]"
+            >
+              <button
+                type="button"
+                data-lightbox-trigger
+                data-title={item.title}
+                data-trades={item.trades}
+                data-caption={item.caption}
+                class="relative block w-full cursor-zoom-in overflow-hidden bg-stone-warm text-left"
+                aria-label={`Open full-screen view: ${item.title}`}
+              >
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  widths={[540, 840, 1200]}
+                  sizes="(max-width: 1024px) 88vw, 50vw"
+                  class="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <span class="pointer-events-none absolute top-3 left-3 inline-flex items-center rounded-sm bg-forest/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-copper-light backdrop-blur-xs">
+                  Completed Project
+                </span>
+                <span class="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-sm bg-forest/85 px-2.5 py-1 text-[11px] font-medium text-alabaster opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100">
+                  Inspect
+                </span>
+              </button>
+
+              <div class="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-copper-dark">
+                    {item.trades}
+                  </p>
+                  <h4 class="mt-2 font-serif text-xl font-semibold text-forest">
+                    {item.title}
+                  </h4>
+                  <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+                    {item.caption}
+                  </p>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Additional Style & Finish Showcase Grid -->
+    <div id="style-showcase-group" class="mt-12">
+      <h3 class="mb-5 font-serif text-2xl font-semibold text-forest">
+        More Bathrooms &amp; Finishing Styles
+      </h3>
+      <div class="grid gap-6 sm:grid-cols-2">
+        {
+          styleShowcase.map((item) => (
+            <article
+              data-gallery-card
+              data-gallery-group="styles"
+              data-category={item.category}
+              class="group relative flex flex-col overflow-hidden border border-ink/10 bg-white shadow-xs transition-all hover:shadow-lg"
+            >
+              <button
+                type="button"
+                data-lightbox-trigger
+                data-title={item.title}
+                data-trades={item.trades}
+                data-caption={item.caption}
+                class="relative block w-full cursor-zoom-in overflow-hidden bg-stone-warm text-left"
+                aria-label={`Open full-screen view: ${item.title}`}
+              >
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  widths={[540, 840, 1200]}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  class="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <span class="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-sm bg-forest/85 px-2.5 py-1 text-[11px] font-medium text-alabaster opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100">
+                  Inspect
+                </span>
+              </button>
+
+              <div class="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-copper-dark">
+                    {item.trades}
+                  </p>
+                  <h4 class="mt-2 font-serif text-xl font-semibold text-forest">
+                    {item.title}
+                  </h4>
+                  <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+                    {item.caption}
+                  </p>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Live Instagram strip -->
+    <div class="mt-12 flex flex-col items-start justify-between gap-6 border border-ink/10 border-l-4 border-l-copper bg-white p-6 sm:flex-row sm:items-center sm:p-8">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-copper-dark">
+          Latest Completed Jobs on Instagram
+        </p>
+        <h3 class="mt-1.5 font-serif text-2xl font-semibold text-forest">
+          Follow @{SITE.instagramHandle} for real projects across Aberdeen
+        </h3>
+        <p class="mt-1 text-sm text-ink-muted">
+          Before-and-after photos, tiling close-ups, and ongoing renovations shared straight from site.
+        </p>
+      </div>
+      <a
+        href={SITE.instagramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex shrink-0 items-center gap-2.5 rounded-sm bg-forest px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-forest-mid"
+      >
+        <svg class="h-4 w-4 text-copper-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect width="18" height="18" x="3" y="3" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+        </svg>
+        <span>Visit @{SITE.instagramHandle}</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Accessible Native Lightbox Dialog -->
+  <dialog
+    id="ak-gallery-lightbox"
+    class="ak-lightbox m-auto w-[min(92vw,60rem)] overflow-hidden border border-copper/40 bg-forest-deep p-0 text-alabaster shadow-2xl"
+    aria-labelledby="lightbox-title"
+  >
+    <div class="relative">
+      <button
+        type="button"
+        id="lightbox-close"
+        aria-label="Close image preview"
+        class="absolute top-3 right-3 z-10 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-sm bg-forest-deep/85 text-alabaster transition-colors hover:bg-copper hover:text-white"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <img
+        id="lightbox-img"
+        src=""
+        alt=""
+        class="max-h-[70vh] w-full bg-forest object-contain"
+      />
+
+      <div class="border-t border-white/10 p-6">
+        <p id="lightbox-trades" class="text-xs font-semibold uppercase tracking-[0.2em] text-copper-light"></p>
+        <h3 id="lightbox-title" class="mt-1 font-serif text-2xl font-semibold text-white"></h3>
+        <p id="lightbox-caption" class="mt-2 text-sm leading-relaxed text-alabaster/80"></p>
+      </div>
+    </div>
+  </dialog>
+</section>

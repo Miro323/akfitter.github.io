@@ -1,0 +1,101 @@
+name: Build & Deploy to Hetzner
+
+on:
+  # Odkomentuj poniższe 2 linijki, gdy przeniesiesz produkcję na Hetzner Cloud:
+  # push:
+  #   branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+# Zasada najmniejszych uprawnień: domyślnie brak uprawnień, nadawane osobno dla każdego joba.
+permissions: {}
+
+jobs:
+  build:
+    name: Build & Push Image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ steps.meta.outputs.image }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Compute lowercase GHCR image name
+        id: meta
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: .
+          push: true
+          # Dla serwerów ARM w Hetznerze (np. CAX11) zmień na: linux/arm64
+          platforms: linux/amd64
+          tags: |
+            ${{ steps.meta.outputs.image }}:latest
+            ${{ steps.meta.outputs.image }}:sha-${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    name: Deploy to Hetzner VPS
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Configure SSH key and pinned host key
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          if [ -z "$VPS_KNOWN_HOSTS" ]; then
+            echo "Brak sekretu VPS_KNOWN_HOSTS. Wygeneruj go komendą: ssh-keyscan -H <IP_VPS>" >&2
+            exit 1
+          fi
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/deploy_key ~/.ssh/known_hosts
+
+      - name: Sync compose & Caddyfile and restart containers
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          SSH_OPTS="-i ~/.ssh/deploy_key -o UserKnownHostsFile=~/.ssh/known_hosts -o StrictHostKeyChecking=yes"
+
+          ssh $SSH_OPTS "${VPS_USER}@${VPS_HOST}" "mkdir -p /opt/site"
+          scp $SSH_OPTS deploy/compose.yaml deploy/Caddyfile "${VPS_USER}@${VPS_HOST}:/opt/site/"
+
+          ssh $SSH_OPTS "${VPS_USER}@${VPS_HOST}" bash -s <<'EOF'
+            set -euo pipefail
+            cd /opt/site
+            if [ ! -f .env ]; then
+              echo "Brak pliku /opt/site/.env na serwerze! Utwórz go na bazie deploy/.env.example." >&2
+              exit 1
+            fi
+            docker compose pull
+            docker compose up -d --remove-orphans
+            docker image prune -f
+          EOF

@@ -1,0 +1,107 @@
+---
+import { Image } from 'astro:assets';
+import heroBathroom from '../assets/images/hero-bathroom.jpg';
+import { SITE } from '../data/site';
+---
+
+<section class="relative overflow-hidden bg-forest text-alabaster">
+  <!-- Subtle architectural radial highlight -->
+  <div
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_15%,rgba(192,122,67,0.12),transparent_45%),radial-gradient(circle_at_85%_85%,rgba(17,63,53,0.65),transparent_55%)]"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+    <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+      <!-- Left column: Business card inspired heritage typography -->
+      <div class="lg:col-span-6">
+        <div class="inline-flex items-center gap-3">
+          <span class="h-[1.5px] w-10 bg-copper" aria-hidden="true"></span>
+          <span class="font-sans text-xs font-semibold uppercase tracking-[0.26em] text-copper-light">
+            Est. {SITE.established} · {SITE.locationShort}
+          </span>
+          <span class="hidden h-[1.5px] w-10 bg-copper sm:inline-block" aria-hidden="true"></span>
+        </div>
+
+        <h1 class="mt-6 font-serif text-4xl font-semibold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
+          Bespoke Bathrooms &amp; Kitchens, <span class="italic text-copper-light">Crafted</span> From Start to Finish.
+        </h1>
+
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-alabaster/80 sm:text-lg">
+          Over 20 years of hands-on renovation craftsmanship across Aberdeen and Aberdeenshire.
+          Plumbing, joinery, tiling, plastering, and electrical work — seamlessly delivered by one
+          dedicated team with a single point of contact.
+        </p>
+
+        <div class="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+          <a
+            href="#contact"
+            class="inline-flex items-center justify-center gap-2 rounded-sm bg-copper px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-copper-light"
+          >
+            <span>Request a Free Quote</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+          <a
+            href={SITE.phoneHref}
+            class="inline-flex items-center justify-center gap-2.5 rounded-sm border border-alabaster/25 px-6 py-3.5 text-sm font-medium text-alabaster transition-colors hover:border-copper-light hover:text-copper-light"
+          >
+            <svg class="h-4 w-4 text-copper-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+            </svg>
+            <span>Call {SITE.phoneDisplay}</span>
+          </a>
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-6 text-xs uppercase tracking-[0.16em] text-alabaster/70">
+          <span>Plumbing</span>
+          <span class="text-copper" aria-hidden="true">&middot;</span>
+          <span>Joinery</span>
+          <span class="text-copper" aria-hidden="true">&middot;</span>
+          <span>Tiling</span>
+          <span class="text-copper" aria-hidden="true">&middot;</span>
+          <span>Plastering</span>
+          <span class="text-copper" aria-hidden="true">&middot;</span>
+          <span>Electrical</span>
+        </div>
+      </div>
+
+      <!-- Right column: Framed editorial photograph -->
+      <div class="relative lg:col-span-6">
+        <div class="relative">
+          <!-- Copper offset architectural hairline -->
+          <div
+            class="pointer-events-none absolute -right-3 -bottom-3 hidden h-full w-full border border-copper/55 sm:block"
+            aria-hidden="true"
+          ></div>
+
+          <div class="relative overflow-hidden border border-white/15 bg-forest-deep shadow-2xl">
+            <Image
+              src={heroBathroom}
+              alt="Bespoke forest-green double vanity and freestanding bath renovation with brushed copper fixtures"
+              widths={[640, 960, 1280]}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              loading="eager"
+              fetchpriority="high"
+              class="aspect-[16/11] w-full object-cover"
+            />
+          </div>
+
+          <!-- Compact business-card plaque overlay -->
+          <div class="mt-4 flex items-center justify-between gap-4 border border-copper/40 bg-forest-deep/95 px-5 py-4 backdrop-blur-sm sm:absolute sm:-bottom-6 sm:left-6 sm:mt-0 sm:max-w-xs sm:shadow-xl">
+            <div>
+              <p class="font-serif text-lg font-semibold tracking-wider text-white">
+                AK <span class="text-copper-light">·</span> Est. {SITE.established}
+              </p>
+              <p class="mt-0.5 text-xs text-alabaster/75">
+                All 5 trades coordinated directly by {SITE.contactName}
+              </p>
+            </div>
+            <span class="h-9 w-[2px] shrink-0 bg-copper" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

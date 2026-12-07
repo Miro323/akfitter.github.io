@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #092e26;
+  --color-forest-deep: #061e19;
+  --color-forest-mid: #113f35;
+  --color-copper: #c07a43;
+  --color-copper-light: #d4925b;
+  --color-copper-dark: #995d2f;
+  --color-alabaster: #f7f6f2;
+  --color-stone-warm: #eae6dd;
+  --color-ink: #12211d;
+  --color-ink-muted: #4b5d57;
+
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--color-alabaster);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-copper) 24%, transparent);
+    color: var(--color-forest);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-copper);
+    outline-offset: 2px;
+  }
+}
+
+/* Native dialog backdrop styling for portfolio lightbox */
+dialog.ak-lightbox::backdrop {
+  background: rgba(6, 30, 25, 0.86);
+  backdrop-filter: blur(6px);
+}
+
+/* Clean horizontal carousel scrollbar hiding (arrows + swipe remain active) */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

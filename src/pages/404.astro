@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site';
+
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<Layout title={`Page Not Found | ${SITE.brandName}`}>
+  <Header />
+  <main id="main-content" class="mx-auto flex min-h-[68vh] max-w-2xl flex-col items-start justify-center px-6 py-24">
+    <div class="flex items-center gap-3">
+      <span class="h-[2px] w-10 bg-copper" aria-hidden="true"></span>
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-copper-dark">Error 404</p>
+    </div>
+    <h1 class="mt-4 font-serif text-4xl font-semibold tracking-tight text-forest sm:text-5xl">
+      Page not found
+    </h1>
+    <p class="mt-4 text-base leading-relaxed text-ink-muted">
+      The page you are looking for may have been moved or no longer exists. Return to the home page to explore our bathroom and kitchen renovation services across {SITE.locationShort}.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a
+        href={baseUrl}
+        class="inline-flex items-center rounded-sm bg-forest px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-forest-mid"
+      >
+        Back to Home
+      </a>
+      <a
+        href={SITE.phoneHref}
+        class="inline-flex items-center rounded-sm border border-forest/25 px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-forest transition-colors hover:border-copper hover:text-copper-dark"
+      >
+        Call {SITE.phoneDisplay}
+      </a>
+    </div>
+  </main>
+  <Footer />
+</Layout>

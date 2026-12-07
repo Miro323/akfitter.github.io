@@ -1,0 +1,42 @@
+---
+const credentials = [
+  {
+    value: 'Est. 2004',
+    label: '20+ Years Experience',
+    detail: 'Proven craftsmanship built on word-of-mouth across the North East.',
+  },
+  {
+    value: '5 Trades',
+    label: 'One Point of Contact',
+    detail: 'Plumbing, joinery, tiling, plastering & electrics under one roof.',
+  },
+  {
+    value: 'Aberdeen',
+    label: 'City & Aberdeenshire',
+    detail: 'Local, punctual service covering the city and surrounding towns.',
+  },
+  {
+    value: 'Free Quotes',
+    label: 'Clear Written Estimates',
+    detail: 'Honest site visits and transparent pricing with zero obligation.',
+  },
+];
+---
+
+<section aria-label="Key credentials" class="border-b border-ink/10 bg-stone-warm/65">
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-ink/12">
+      {
+        credentials.map((item) => (
+          <div class="lg:px-7 first:lg:pl-0 last:lg:pr-0">
+            <p class="font-serif text-2xl font-semibold text-forest">{item.value}</p>
+            <p class="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-copper-dark">
+              {item.label}
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{item.detail}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

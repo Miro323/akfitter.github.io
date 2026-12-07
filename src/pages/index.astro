@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import SpacesShowcase from '../components/SpacesShowcase.astro';
+import TradesGrid from '../components/TradesGrid.astro';
+import GallerySection from '../components/GallerySection.astro';
+import ProcessSection from '../components/ProcessSection.astro';
+import AboutSection from '../components/AboutSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="AK Bathrooms and Kitchens | Bespoke Renovations in Aberdeen (Est. 2004)"
+  description="Complete bathroom renovations and bespoke kitchen fitting in Aberdeen & Aberdeenshire since 2004. Plumbing, joinery, tiling, plastering, and electrical work by one trusted local team."
+>
+  <Header />
+  <main id="main-content">
+    <Hero />
+    <TrustStrip />
+    <SpacesShowcase />
+    <TradesGrid />
+    <GallerySection />
+    <ProcessSection />
+    <AboutSection />
+    <ContactSection />
+  </main>
+  <Footer />
+</Layout>

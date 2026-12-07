@@ -1,0 +1,120 @@
+---
+import { Image } from 'astro:assets';
+import realBathroomWetroom from '../assets/images/real-bathroom-wetroom.jpg';
+import realKitchenMarble from '../assets/images/real-kitchen-marble.jpg';
+
+const spaces = [
+  {
+    eyebrow: '01 · Bathrooms & Wet Rooms',
+    title: 'Complete Bathroom Renovations',
+    description:
+      'From full strip-out and waterproofing to the final line of silicone, we handle every detail of your new bathroom, en-suite, or walk-in wet room so it feels calm, durable, and effortlessly finished.',
+    image: realBathroomWetroom,
+    imageAlt: 'Completed marble-effect walk-in shower room with frameless glass screen, matte black rainfall shower, traditional column towel radiator, wall-hung wood vanity, and backlit LED mirror',
+    highlights: [
+      'Full rip-out, concealed pipework & first-fix preparation',
+      'Walk-in showers, wet rooms, tanking & frameless glass screens',
+      'Wall-hung vanities, black or brass fixtures & traditional or modern radiators',
+      'Large-format marble-effect & porcelain tiling, backlit LED mirrors & spotlights',
+    ],
+    ctaLabel: 'Enquire about a bathroom renovation',
+    reverse: false,
+  },
+  {
+    eyebrow: '02 · Kitchens & Living Spaces',
+    title: 'Bespoke Kitchen Fitting',
+    description:
+      'Whether you are refreshing an existing layout or reconfiguring the heart of your home, we fit kitchens with millimetre-accurate joinery, clean electrical and plumbing integration, and crisp plasterwork.',
+    image: realKitchenMarble,
+    imageAlt: 'Completed dark Shaker kitchen installation with veined marble island and splashback, brass bridge tap, pot-filler, warm under-shelf LED lighting, and herringbone oak flooring',
+    highlights: [
+      'Precision cabinet installation, islands & bespoke joinery',
+      'Marble, quartz & solid oak worktop fitting, sinks & brassware',
+      'Integrated appliances, pot-fillers, electrics & warm LED lighting',
+      'Full-height splashbacks, smooth plastering & oak/herringbone flooring',
+    ],
+    ctaLabel: 'Enquire about a kitchen installation',
+    reverse: true,
+  },
+];
+---
+
+<section id="services" class="bg-alabaster py-20 sm:py-24 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl">
+      <div class="flex items-center gap-3">
+        <span class="h-[2px] w-10 bg-copper" aria-hidden="true"></span>
+        <p class="text-xs font-semibold uppercase tracking-[0.22em] text-copper-dark">
+          Our Core Services
+        </p>
+      </div>
+      <h2 class="mt-4 font-serif text-3xl font-semibold tracking-tight text-forest sm:text-4xl">
+        Two Signature Spaces. One Uncompromising Standard.
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-ink-muted">
+        We specialise in full-scope bathroom and kitchen renovations — taking care of structure,
+        services, surfaces, and finishing touches without subcontracting headaches.
+      </p>
+    </div>
+
+    <div class="mt-16 space-y-20 lg:space-y-24">
+      {
+        spaces.map((space) => (
+          <article class="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <div class={`lg:col-span-6 ${space.reverse ? 'lg:order-2' : ''}`}>
+              <div class="relative overflow-hidden border border-ink/10 bg-stone-warm shadow-md">
+                <Image
+                  src={space.image}
+                  alt={space.imageAlt}
+                  widths={[540, 840, 1100]}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.02]"
+                />
+              </div>
+            </div>
+
+            <div class={`lg:col-span-6 ${space.reverse ? 'lg:order-1' : ''}`}>
+              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-copper-dark">
+                {space.eyebrow}
+              </p>
+              <h3 class="mt-3 font-serif text-3xl font-semibold tracking-tight text-forest">
+                {space.title}
+              </h3>
+              <p class="mt-4 text-base leading-relaxed text-ink-muted">
+                {space.description}
+              </p>
+
+              <ul class="mt-6 space-y-3 border-t border-ink/10 pt-6">
+                {space.highlights.map((point) => (
+                  <li class="flex items-start gap-3 text-sm text-ink">
+                    <span class="mt-2 h-[2px] w-4 shrink-0 bg-copper" aria-hidden="true"></span>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="mt-8">
+                <a
+                  href="#contact"
+                  class="group inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-forest transition-colors hover:text-copper-dark"
+                >
+                  <span>{space.ctaLabel}</span>
+                  <svg
+                    class="h-4 w-4 text-copper transition-transform group-hover:translate-x-1"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
